@@ -28,7 +28,9 @@ export function safeEnergyCheck(energy) {
  * Valide un code de porte autorisé.
  */
 export function validateGateCode(code) {
-    if (code === "ALPHA" || code === "BETA" || code === "OMEGA") {
+    const codes = ["ALPHA", "BETA", "OMEGA"]
+
+    if (codes.includes(code)) {
         return code;
     }
     else {

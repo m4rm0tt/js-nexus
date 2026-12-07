@@ -28,18 +28,11 @@ export function safeEnergyCheck(energy) {
  * Valide un code de porte autorisé.
  */
 export function validateGateCode(code) {
-    switch (code) {
-        case "ALPHA":
-            return "ALPHA";
-
-        case "BETA":
-            return "BETA";
-
-        case "OMEGA":
-            return "OMEGA";
-
-        default:
-            throw new Error("Code inconnu")
+    if (code === "ALPHA" || code === "BETA" || code === "OMEGA") {
+        return code;
+    }
+    else {
+        throw new Error("Code inconnu")
     }
 }
 

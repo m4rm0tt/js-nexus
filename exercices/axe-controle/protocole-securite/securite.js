@@ -1,7 +1,9 @@
 // @ts-check
 
 /**
- * Valide une quantité d'énergie.
+ * Vérifie si l'énérgie est valide
+ * @param energy {number} énérgie a faire valider
+ * @returns {number} retourne énérgie si valide, sinon retourne une exception
  */
 export function validateEnergy(energy) {
     if (energy < 0) {
@@ -11,8 +13,11 @@ export function validateEnergy(energy) {
         return energy;
     }
 }
+
 /**
  * Vérifie une énergie sans propager l'exception.
+ * @param energy énérgie à faire valider
+ * @returns {string} retourne si l'énérgie et valide ou invalide
  */
 export function safeEnergyCheck(energy) {
     try {
@@ -26,6 +31,8 @@ export function safeEnergyCheck(energy) {
 
 /**
  * Valide un code de porte autorisé.
+ * @param code code à valider
+ * @returns {*} retourne le code si valide, sinon retourne une exception.
  */
 export function validateGateCode(code) {
     const codes = ["ALPHA", "BETA", "OMEGA"]
@@ -40,6 +47,8 @@ export function validateGateCode(code) {
 
 /**
  * Vérifie un code de porte sans propager l'exception.
+ * @param code code à valider
+ * @returns {string} retourne si le code est accepté ou non
  */
 export function safeGateCheck(code) {
     try {
@@ -52,6 +61,8 @@ export function safeGateCheck(code) {
 
 /**
  * Compte les tentatives valides représentées par `A` ou `B`.
+ * @param text Chaine de caractères à compter
+ * @returns {number} Nombre de tentative valide
  */
 export function countValidAttempts(text) {
     var x = 0;
@@ -67,6 +78,8 @@ export function countValidAttempts(text) {
 
 /**
  * Compte les tentatives effectuées jusqu'au troisième `X` ou à la fin.
+ * @param sequence Chaine de caractère à compter
+ * @returns {number} Nombre de tentative valide
  */
 export function attemptsBeforeLock(sequence) {
     var x = 0;

@@ -49,7 +49,7 @@ export function totalWithBase(base, ...fragments) {
  * Construit un libellé indiquant le nombre de valeurs.
  */
 export function formulaLabel(name, ...values) {
-    const x = 0;
+    let x = 0;
 
     for (const value of values) {
         x++;

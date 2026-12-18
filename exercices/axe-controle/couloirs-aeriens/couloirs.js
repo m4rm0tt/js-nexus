@@ -6,11 +6,19 @@ export const MAX_DRONES_PER_CORRIDOR = 5;
  * Valide une altitude autorisée.
  */
 export function validateAltitude(altitude) {
-    if(altitude === 50 || altitude === 100 || altitude === 150) {
-        return altitude;
-    }
-    else {
-        throw new Error(`Altitude interdite : ${altitude} m`)
+
+    switch (altitude) {
+        case 50:
+            return altitude;
+            break;
+        case 100:
+            return altitude;
+            break;
+        case 150:
+            return altitude;
+            break;
+        default:
+            throw new Error(`Altitude interdite : ${altitude} m`)
     }
 }
 
@@ -38,7 +46,7 @@ export function checkCorridor(altitudes, altitude) {
             x++;
         }
 
-        if(x > 5) {
+        if(x > MAX_DRONES_PER_CORRIDOR) {
             throw new Error(`Collision à ${altitude} m`)
         }
     }

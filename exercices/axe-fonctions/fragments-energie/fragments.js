@@ -30,13 +30,8 @@ export function countFragments(...fragments) {
  * Calcule la moyenne des fragments reçus.
  */
 export function averageFragments(...fragments) {
-    let x = 0;
-    let y = 0;
-
-    for (const fragment of fragments) {
-        x += fragment;
-        y++;
-    }
+    let x = sumFragments(...fragments);
+    let y = countFragments(...fragments);
 
     return x / y;
 }
@@ -45,7 +40,7 @@ export function averageFragments(...fragments) {
  * Ajoute la somme des fragments à une valeur de base.
  */
 export function totalWithBase(base, ...fragments) {
-    let x = base;
+    const x = base;
 
     return x + sumFragments(... fragments);
 }
@@ -54,7 +49,7 @@ export function totalWithBase(base, ...fragments) {
  * Construit un libellé indiquant le nombre de valeurs.
  */
 export function formulaLabel(name, ...values) {
-    let x = 0;
+    const x = 0;
 
     for (const value of values) {
         x++;

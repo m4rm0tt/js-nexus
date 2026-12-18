@@ -1,18 +1,21 @@
 // @ts-check
 
 // TODO : importer calculateEnergy et multiplyEnergy depuis energie.js
+import {calculateEnergy, multiplyEnergy} from './energie.js';
+
 // TODO : importer formatResult depuis messages.js
+import {formatResult} from './messages.js';
 
 /**
  * Crée une synthèse à partir d'une énergie de base et d'un bonus.
  */
 export function createSynthesis(name, base, bonus = 0) {
-  // TODO
+    return formatResult(name, calculateEnergy(base, bonus));
 }
 
 /**
  * Crée une synthèse avec une énergie multipliée.
  */
 export function createBoostedSynthesis(name, base, factor = 2) {
-  // TODO
+    return formatResult(name, multiplyEnergy(base, factor));
 }
